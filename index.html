@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vellinge IT Support — Lokal IT-hjälp i Vellingeområdet</title>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'self' https://formspree.io; connect-src 'self' https://formspree.io; frame-ancestors 'none'; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://vellingeitsupport.goatcounter.com; form-action 'self' https://formspree.io; connect-src 'self' https://formspree.io https://vellingeitsupport.goatcounter.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self';">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="X-Frame-Options" content="DENY">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -368,7 +368,7 @@
       <button class="lang-btn active" onclick="setLang('sv')" id="btn-sv">SV</button>
       <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
     </div>
-    <a href="tel:+46406936335" class="nav-cta nav-call" data-sv="Ring" data-en="Call">Ring</a>
+    <a href="tel:+46406936335" class="nav-cta nav-call" data-goatcounter-click="ring-menyn" data-goatcounter-title="Ring, knappen i menyn" data-sv="Ring" data-en="Call">Ring</a>
     <a href="#contact" class="nav-cta nav-contact" data-sv="Kontakta oss" data-en="Contact us">Kontakta oss</a>
   </div>
 </nav>
@@ -598,11 +598,11 @@
       <h2 data-sv="Redo att lösa ditt problem?" data-en="Ready to solve your problem?">Redo att lösa ditt problem?</h2>
       <p class="section-intro" data-sv="Ring, mejla eller skriv till oss här. Vi svarar normalt inom en arbetsdag." data-en="Call, email or write to us here. We normally reply within one business day.">Ring, mejla eller skriv till oss här. Vi svarar normalt inom en arbetsdag.</p>
       <div class="contact-ways">
-        <a href="tel:+46406936335" class="contact-way">
+        <a href="tel:+46406936335" class="contact-way" data-goatcounter-click="ring-kontakt" data-goatcounter-title="Ring, kontaktdelen">
           <div class="contact-way-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 5.43 5.43l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.06z"/></svg></div>
           <div class="contact-way-text"><strong data-sv="Ring oss" data-en="Call us">Ring oss</strong><span>040 693 63 35</span></div>
         </a>
-        <a href="mailto:info@vellingeitsupport.se" class="contact-way">
+        <a href="mailto:info@vellingeitsupport.se" class="contact-way" data-goatcounter-click="mejl-kontakt" data-goatcounter-title="Mejl, kontaktdelen">
           <div class="contact-way-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
           <div class="contact-way-text"><strong data-sv="E-posta oss" data-en="Email us">E-posta oss</strong><span>info@vellingeitsupport.se</span></div>
         </a>
@@ -710,12 +710,12 @@
       <div data-sv="Org.nr 556825-4295 · Momsreg.nr SE556825429501" data-en="Org. no. 556825-4295 · VAT no. SE556825429501">Org.nr 556825-4295 · Momsreg.nr SE556825429501</div>
     </div>
     <div class="footer-links">
-      <a href="tel:+46406936335">040 693 63 35</a>
-      <a href="mailto:info@vellingeitsupport.se">info@vellingeitsupport.se</a>
+      <a href="tel:+46406936335" data-goatcounter-click="ring-sidfoten" data-goatcounter-title="Ring, sidfoten">040 693 63 35</a>
+      <a href="mailto:info@vellingeitsupport.se" data-goatcounter-click="mejl-sidfoten" data-goatcounter-title="Mejl, sidfoten">info@vellingeitsupport.se</a>
       <a href="privacy.html" data-sv="Integritetspolicy" data-en="Privacy policy">Integritetspolicy</a>
     </div>
   </div>
-  <div class="footer-copy" data-sv="© 2026 Vellinge IT Support. Alla rättigheter förbehållna." data-en="© 2026 Vellinge IT Support. All rights reserved.">© 2026 Vellinge IT Support. Alla rättigheter förbehållna.</div>
+  <div class="footer-copy" data-sv="© Vellinge IT Support. Alla rättigheter förbehållna." data-en="© Vellinge IT Support. All rights reserved.">© Vellinge IT Support. Alla rättigheter förbehållna.</div>
 </footer>
 <script>
   let currentLang = 'sv';
@@ -826,6 +826,10 @@
       .then(res => {
         if (res.ok) {
           recordSubmit();
+          if (window.goatcounter && window.goatcounter.count) {
+            const topic = document.getElementById('f-type').value || 'inget ämne valt';
+            window.goatcounter.count({ event: true, path: 'formular-skickat: ' + topic, title: 'Formulär skickat: ' + topic });
+          }
           form.reset();
           btn.style.display = 'none';
           const sm = document.getElementById('success-msg');
@@ -878,5 +882,6 @@
 
 </script>
 
+<script async data-goatcounter="https://vellingeitsupport.goatcounter.com/count" src="count.js"></script>
 </body>
 </html>
