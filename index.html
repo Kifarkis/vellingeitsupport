@@ -109,6 +109,12 @@
   .sh-glow { animation: shShow 0.9s 1.6s ease backwards, shGlow 6s 3.2s ease-in-out infinite; }
   .sh-node { transform-box: fill-box; transform-origin: center; animation: shPop 0.45s ease-out backwards; }
   .sh-link { animation: shShow 0.4s ease backwards; }
+  .winter-snow { display: none; }
+  .winter .winter-snow { display: block; animation: shShow 5s 2.6s ease backwards; }
+  .snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+  .winter .hero-inner { z-index: auto; }
+  .winter .hero-inner > div:first-child { position: relative; z-index: 3; }
+  .winter .hero-visual { position: relative; z-index: 1; }
   .sh-1 { animation-delay: 1.8s; } .sh-2 { animation-delay: 2.05s; } .sh-3 { animation-delay: 2.3s; } .sh-4 { animation-delay: 2.55s; }
 
   section { padding: 88px 5vw; }
@@ -421,6 +427,10 @@
         <path class="sh-line" pathLength="1" d="M100 18 L172 48 L172 114 Q172 170 100 200 Q28 170 28 114 L28 48 Z" fill="none" stroke="url(#sh-stroke)" stroke-width="2.4" stroke-linejoin="round"/>
         <path class="sh-v" pathLength="1" d="M58 68 L100 148 L142 68" fill="none" stroke="url(#sh-vgrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="sh-dot"><circle cx="100" cy="148" r="6.5" fill="#e8a020"/><circle cx="100" cy="148" r="2.6" fill="white"/></g>
+        <g class="winter-snow" fill="#f4f8fb">
+          <path d="M26 49 Q25 45 29 43.5 L97 15 Q100 13.5 103 15 L171 43.5 Q175 45 174 49 Q171 54.5 166 51.5 Q163 48 157 49.5 Q153 54 148 48 Q143 41 137 42.5 Q131 45 127 38.5 Q121 32 116 34.5 Q111 37 107 30.5 Q100 25 94 30 Q90 38 84 34.5 Q78 33 74 39 Q69 47 63 42.5 Q56 41 52 48 Q47 55 42 49.5 Q37 48 34 51.5 Q29 54.5 26 49 Z"/>
+          <path d="M-43.5 50.5 Q-36 39.5 -26 39.5 Q-16 39.5 -8.5 50.5 Q-13 52.5 -15.5 49 Q-21 50 -24 46.5 Q-30 49.5 -34 47.5 Q-39 53 -43.5 50.5 Z"/><path d="M208.5 50.5 Q216 39.5 226 39.5 Q236 39.5 243.5 50.5 Q239 52.5 236.5 49 Q231 50 228 46.5 Q222 49.5 218 47.5 Q213 53 208.5 50.5 Z"/><path d="M-31.5 140.5 Q-24 129.5 -14 129.5 Q-4 129.5 3.5 140.5 Q-1 142.5 -3.5 139 Q-9 140 -12 136.5 Q-18 139.5 -22 137.5 Q-27 143 -31.5 140.5 Z"/><path d="M196.5 140.5 Q204 129.5 214 129.5 Q224 129.5 231.5 140.5 Q227 142.5 224.5 139 Q219 140 216 136.5 Q210 139.5 206 137.5 Q201 143 196.5 140.5 Z"/>
+        </g>
       </svg>
     </div>
 
@@ -873,6 +883,56 @@
   }, { threshold: 0.1 });
 
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  (function () {
+    const month = new Date().getMonth();
+    if (month !== 11 && month > 1) return;
+    document.documentElement.classList.add('winter');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hero = document.querySelector('.hero');
+    const canvas = document.createElement('canvas');
+    canvas.className = 'snow';
+    canvas.setAttribute('aria-hidden', 'true');
+    hero.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, flakes = [], last = 0, seen = true, frame = 0;
+
+    function flake(anywhere) {
+      const near = Math.random();
+      return { x: Math.random() * w, y: anywhere ? Math.random() * h : -6, r: 0.9 + near * 2.1, v: 16 + near * 26, sway: 6 + Math.random() * 14, turn: Math.random() * 6.28, a: 0.35 + near * 0.5 };
+    }
+    function size() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = w * ratio; canvas.height = h * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.max(28, Math.min(110, Math.round(w * h / 11000)));
+      while (flakes.length < count) flakes.push(flake(true));
+      flakes.length = count;
+    }
+    function draw(now) {
+      const step = Math.min(now - last, 60) / 1000;
+      last = now;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#ffffff';
+      flakes.forEach(function (f, i) {
+        f.y += f.v * step; f.turn += step * 0.7;
+        if (f.y > h + 6) f = flakes[i] = flake(false);
+        const calm = w <= 860 ? 0.5 : Math.max(0.35, Math.min(1, (f.x / w - 0.36) * 6));
+        ctx.globalAlpha = f.a * calm * Math.min(1, (h - f.y) / 60 + 0.05);
+        ctx.beginPath(); ctx.arc(f.x + Math.sin(f.turn) * f.sway, f.y, f.r, 0, 6.29); ctx.fill();
+      });
+      frame = requestAnimationFrame(draw);
+    }
+    function run() {
+      cancelAnimationFrame(frame);
+      if (seen && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(draw); }
+    }
+    size(); run();
+    window.addEventListener('resize', size);
+    document.addEventListener('visibilitychange', run);
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }).observe(hero);
+  })();
 
   document.querySelectorAll('[data-topic]').forEach(function (el) {
     el.addEventListener('click', function () {
