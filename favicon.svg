@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2e7dd1"/>
-      <stop offset="100%" stop-color="#e8a020"/>
-    </linearGradient>
-  </defs>
-  <path d="M18 2 L32 8 L32 20 Q32 30 18 34 Q4 30 4 20 L4 8 Z" fill="#0d1f3c" stroke="url(#g)" stroke-width="1.2"/>
-  <path d="M10 11 L18 26 L26 11" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="18" cy="26" r="1.8" fill="#e8a020" opacity="0.9"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0d1f3c"/><path d="M16 6.2L31.4 5.2Q32 6 32 7V14ZM16 6.2L.6 5.2Q0 6 0 7V14Z" fill="#ffd25e" fill-opacity="0.4"/><path d="M9.63 28V19.67H22.37V28Z" fill="#dcbf88"/><path d="M18.94 28V19.67H22.37V28Z" fill="#b8975f"/><path d="M9.14 19.38H22.86" stroke="#f3dfb4" stroke-width="0.83"/><path d="M12.28 19.18L12.67 8.4H19.33L19.72 19.18Z" fill="#e6cb97"/><path d="M17.47 19.18V8.4H19.33L19.72 19.18Z" fill="#bd9c64"/><path d="M12.47 14.77L12.57 11.54H19.43L19.53 14.77Z" fill="#1b2230"/><path d="M11.79 8.11H20.21" stroke="#f3dfb4" stroke-width="0.93"/><path d="M13.84 7.71H18.16V3.99H13.84Z" fill="#ffd25e"/><path d="M13.35 3.99Q13.75 1.34 16 0.76Q18.25 1.34 18.65 3.99Z" fill="#d4573f"/><path d="M14.2 28V24.4A1.8 1.8 0 0 1 17.8 24.4V28Z" fill="#2f7a4d"/><path d="M4 28.6H28" stroke="#5ba3e8" stroke-width="1.7"/></svg>
