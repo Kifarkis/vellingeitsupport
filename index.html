@@ -388,6 +388,9 @@
   }
   @media(prefers-reduced-motion:reduce) { .contact-bar, .contact-bar.on { transition: none; } }
   @media print { .contact-bar { display: none; } }
+  .near { background: var(--light); }
+  .near .services-header { margin-bottom: 40px; }
+  @media(min-width:768px) { .near .services-grid { grid-template-columns: repeat(3,1fr); } }
 </style>
 </head>
 <body>
@@ -595,6 +598,30 @@
   </div>
 </section>
 
+<section class="near" id="near">
+  <div class="services-header fade-in">
+    <span class="section-tag" data-sv="Nära dig" data-en="Near you">Nära dig</span>
+    <h2 data-sv="IT-hjälp i hela<br>Vellinge kommun" data-en="IT help throughout<br>Vellinge municipality">IT-hjälp i hela<br>Vellinge kommun</h2>
+  </div>
+  <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <h3 data-sv="Vi kommer till dig" data-en="We come to you">Vi kommer till dig</h3>
+        <p data-sv="Vi finns i Vellinge och hjälper dig även i Höllviken, Ljunghusen, Skanör, Falsterbo, Hököpinge och Västra Ingelstad." data-en="We are based in Vellinge and also help you in Höllviken, Ljunghusen, Skanör, Falsterbo, Hököpinge and Västra Ingelstad.">Vi finns i Vellinge och hjälper dig även i Höllviken, Ljunghusen, Skanör, Falsterbo, Hököpinge och Västra Ingelstad.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M8.8 13.6a4.6 4.6 0 0 1 6.4 0M10.6 15.6a2 2 0 0 1 2.8 0"/><circle cx="12" cy="17.4" r=".6"/></svg></div>
+        <h3 data-sv="Internet i hela huset" data-en="Internet in the whole house">Internet i hela huset</h3>
+        <p data-sv="Fiber från Vellinge Stadsnät men ändå dåligt WiFi? Då kan felet sitta inomhus. Vi letar upp det." data-en="Fibre from Vellinge Stadsnät, but still poor WiFi? The fault may be indoors. We track it down.">Fiber från Vellinge Stadsnät men ändå dåligt WiFi? Då kan felet sitta inomhus. Vi letar upp det.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.6"/><path d="M2.5 19.5h19M9.4 10.2l1.9 1.9 3.5-3.7"/></svg></div>
+        <h3 data-sv="Gammal dator?" data-en="Old computer?">Gammal dator?</h3>
+        <p data-sv="Vi flyttar dina bilder och filer och raderar disken. Sedan kan datorn lämnas på Lilla Hammars återvinningscentral i Höllviken." data-en="We move your photos and files and erase the disk. The computer can then be handed in at the Lilla Hammar recycling centre in Höllviken.">Vi flyttar dina bilder och filer och raderar disken. Sedan kan datorn lämnas på Lilla Hammars återvinningscentral i Höllviken.</p>
+      </div>
+  </div>
+</section>
+
 <section class="acronis" id="backup">
   <div class="acronis-bg"></div>
   <div class="acronis-inner">
@@ -723,7 +750,7 @@
         <div class="form-grid">
           <div class="form-row">
             <label for="f-name" data-sv="Namn" data-en="Name">Namn</label>
-            <input type="text" id="f-name" name="name" placeholder="Anna Svensson"
+            <input type="text" id="f-name" name="name" placeholder="Ditt namn" data-sv="Ditt namn" data-en="Your name"
                    required minlength="2" maxlength="80" autocomplete="name">
           </div>
           <div class="form-row">
@@ -735,7 +762,7 @@
 
         <div class="form-row">
           <label for="f-email" data-sv="E-post" data-en="Email">E-post</label>
-          <input type="email" id="f-email" name="email" placeholder="din@epost.se"
+          <input type="email" id="f-email" name="email" placeholder="din@epost.se" data-sv="din@epost.se" data-en="your@email.com"
                  required maxlength="120" autocomplete="email">
         </div>
 
