@@ -388,6 +388,20 @@
   }
   @media(prefers-reduced-motion:reduce) { .contact-bar, .contact-bar.on { transition: none; } }
   @media print { .contact-bar { display: none; } }
+  @media(max-width:860px) {
+    .hero, .winter .hero { padding-bottom: 0; }
+    .hero-inner { gap: 0; }
+    .hero-visual { --w: clamp(368px, 62vw, 520px); display: block; position: relative; height: calc(var(--w) * 0.54); margin: 14px -5vw 0; overflow: hidden; }
+    .hero-visual svg { position: absolute; left: 50%; bottom: calc(var(--w) * -0.06); width: var(--w); max-width: none; height: auto; transform: translateX(-50%); }
+    .winter .hero-visual { height: calc(var(--w) * 0.585); }
+    .winter .hero-visual svg { bottom: calc(var(--w) * -0.015); }
+    .hero-visual .sh-node, .hero-visual .sh-link { display: none; }
+  }
+  @media(max-width:600px) { .hero-visual { margin-left: -4vw; margin-right: -4vw; } }
+  .read-row { margin-top: 8px; }
+  .near .service-card .read-row { grid-column: 2; }
+  .read { color: #1f62ab; font-weight: 600; text-underline-offset: 3px; }
+  .win10 .read { color: var(--accent-light); }
   .near { background: var(--light); }
   .near .services-header { margin-bottom: 40px; }
   @media(min-width:768px) { .near .services-grid { grid-template-columns: repeat(3,1fr); } }
@@ -565,6 +579,7 @@
     <div>
       <h3 data-sv="Har du kvar Windows 10?" data-en="Still on Windows 10?">Har du kvar Windows 10?</h3>
       <p data-sv="De kostnadsfria säkerhetsuppdateringarna för anmälda hemdatorer upphör den 12 oktober 2027. Vi kontrollerar om din dator klarar Windows 11 och hjälper dig att uppgradera eller flytta till en ny." data-en="The free security updates for enrolled home computers end on 12 October 2027. We check whether your computer can run Windows 11 and help you upgrade or move to a new one.">De kostnadsfria säkerhetsuppdateringarna för anmälda hemdatorer upphör den 12 oktober 2027. Vi kontrollerar om din dator klarar Windows 11 och hjälper dig att uppgradera eller flytta till en ny.</p>
+      <p class="read-row"><a class="read" href="windows-10.html" data-sv="Läs våra råd om Windows 10" data-en="Read our advice on Windows 10">Läs våra råd om Windows 10</a></p>
     </div>
     <a class="btn-primary" href="#contact" data-topic="Windows 10 eller ny dator" data-sv="Få hjälp →" data-en="Get help →">Få hjälp →</a>
   </div>
@@ -613,6 +628,7 @@
         <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M8.8 13.6a4.6 4.6 0 0 1 6.4 0M10.6 15.6a2 2 0 0 1 2.8 0"/><circle cx="12" cy="17.4" r=".6"/></svg></div>
         <h3 data-sv="Internet i hela huset" data-en="Internet in the whole house">Internet i hela huset</h3>
         <p data-sv="Fiber från Vellinge Stadsnät men ändå dåligt WiFi? Då kan felet sitta inomhus. Vi letar upp det." data-en="Fibre from Vellinge Stadsnät, but still poor WiFi? The fault may be indoors. We track it down.">Fiber från Vellinge Stadsnät men ändå dåligt WiFi? Då kan felet sitta inomhus. Vi letar upp det.</p>
+        <p class="read-row"><a class="read" href="daligt-wifi.html" data-sv="Läs våra råd om WiFi hemma" data-en="Read our advice on WiFi at home">Läs våra råd om WiFi hemma</a></p>
       </div>
       <div class="service-card fade-in">
         <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.6"/><path d="M2.5 19.5h19M9.4 10.2l1.9 1.9 3.5-3.7"/></svg></div>
@@ -922,6 +938,7 @@
 
       const name    = sanitise(document.getElementById('f-name').value);
       const email   = sanitise(document.getElementById('f-email').value);
+      const phone   = sanitise(document.getElementById('f-phone').value);
       const message = sanitise(document.getElementById('f-msg').value);
 
       if (name.length < 2) {
@@ -931,6 +948,10 @@
       if (!validEmail(email)) {
         showError(currentLang === 'sv' ? 'Ange en giltig e-postadress.' : 'Please enter a valid email address.');
         document.getElementById('f-email').focus(); return;
+      }
+      if (phone && (/[^0-9+()\-\s]/.test(phone) || phone.replace(/\D/g, '').length < 7)) {
+        showError(currentLang === 'sv' ? 'Kontrollera telefonnumret, eller lämna fältet tomt.' : 'Please check the phone number, or leave the field empty.');
+        document.getElementById('f-phone').focus(); return;
       }
       if (message.length < 10) {
         showError(currentLang === 'sv' ? 'Beskriv ditt problem lite mer.' : 'Please describe your issue in more detail.');
@@ -1060,6 +1081,12 @@
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask);
     place();
+  })();
+
+  (function () {
+    const topics = { 'windows-10': 'Windows 10 eller ny dator', 'daligt-wifi': 'WiFi & Nätverk' };
+    const topic = topics[new URLSearchParams(location.search).get('amne')];
+    if (topic) document.getElementById('f-type').value = topic;
   })();
 
   document.querySelectorAll('[data-topic]').forEach(function (el) {
